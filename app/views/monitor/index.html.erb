@@ -1,0 +1,16 @@
+<h1>Sensor Monitor</h1>
+
+<% if @sensor_data.present? %>
+  <ul>
+    <% @sensor_data.each do |datum| %>
+      <li>
+        Temp: <%= datum.temperature %>°C,
+        Humidity: <%= datum.humidity %>%
+        (<%= datum.created_at.strftime("%Y-%m-%d %H:%M:%S") %>)
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No data available</p>
+<% end %>
+
